@@ -86,7 +86,7 @@ export default function WizardInput({ refetch }: { refetch: () => void }) {
 
       mediaRecorder.start();
       setIsRecording(true);
-    } catch (error) {
+    } catch {
       toast.error("Failed to access media recorder");
     }
   }

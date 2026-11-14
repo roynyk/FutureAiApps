@@ -16,6 +16,7 @@ import {
   BanknoteIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  UserIcon,
   Wallet,
 } from "lucide-react";
 import { cn } from "cn";
@@ -33,6 +34,11 @@ const sidebarItems = [
     label: "Transaction",
     icon: <BanknoteIcon />,
     href: "/dashboard/transaction",
+  },
+  {
+    label: "Profile",
+    icon: <UserIcon />,
+    href: "/dashboard/profile",
   },
 ];
 
