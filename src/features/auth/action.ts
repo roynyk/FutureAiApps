@@ -1,6 +1,6 @@
 "use server";
 
-import { UpdateUser, User } from "@/app/types/auth";
+import { UpdateUser, User } from "@/types/auth";
 import { createClient } from "@/lib/supabase/server";
 import { headers } from "next/headers";
 

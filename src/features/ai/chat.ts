@@ -1,6 +1,6 @@
 "use server";
 
-import { Conversation } from "@/app/types/ai";
+import { Conversation } from "@/types/ai";
 import {
   Content,
   FunctionCall,
@@ -226,7 +226,7 @@ export async function* handleChatStreaming(
         config: {
           tools: [
             {
-              // googleSearch: {},
+              googleSearch: {},
               // urlContext: {},
               functionDeclarations: [getTransactionDeclaration],
             },
