@@ -1,6 +1,6 @@
 "use server";
 
-import { Conversation } from "@/types/ai";
+import { ChatSession, Conversation } from "@/types/ai";
 import {
   Content,
   FunctionCall,
@@ -12,6 +12,8 @@ import {
 import { createAI } from "./instance";
 import { findEmbedding } from "./embedding";
 import { getTransactionDeclaration } from "./function-declaration";
+import { createClient } from "@/lib/supabase/server";
+import { getUserData } from "../auth/action";
 
 export async function handleChat(
   isThinking: boolean,
@@ -316,4 +318,24 @@ export async function* handleChatStreaming(
       }
     }
   }
+}
+
+export async function createChatSession(title: string = "New Conversation") {
+  const supabase = await createClient();
+  const user = await getUserData();
+
+  if (!user) throw new Error("Unauthorized");
+
+  const { data, error } = await supabase
+    .from("chat_sessions")
+    .insert({
+      title,
+      user_id: user.id,
+      messages: [],
+    })
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data;
 }

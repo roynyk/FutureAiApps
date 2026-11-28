@@ -9,7 +9,7 @@ export type Conversation = {
 export type ChatSession = {
   id: string;
   title: string;
-  messages: ConversationP[];
+  messages: Conversation[];
   created_at: string;
   updated_at: string;
 };
